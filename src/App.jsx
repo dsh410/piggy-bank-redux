@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import { addCoins, spendCoins, breakBank} from "./actions";
+import { addCoins, spendCoins, breakBank, addTenCoins} from "./actions";
 
 export default function App() {
   const coins = useSelector((state) => state.coins);
@@ -11,6 +11,7 @@ export default function App() {
 
       <button onClick={() => dispatch(addCoins(1))}>Add 1</button>
       <button onClick={() => dispatch(spendCoins(1))}>Spend 1</button>
+      <button onClick={() => dispatch(addTenCoins())}>Add 10</button>
       <button onClick={() => dispatch(breakBank())}>break bank</button>
     </div>
   );
