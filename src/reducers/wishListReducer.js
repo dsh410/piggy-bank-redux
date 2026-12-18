@@ -8,7 +8,7 @@ export default function wishListReducer(state = startingState, action) {
       // Make a NEW list: copy the old items, then add the new one at the end
       return { items: [...state.items, action.item] };
       case CLEAR_WISH_LIST:
-        // Empty listS
+        // Empty list
         return { items: [] };
     default:
       return state;
