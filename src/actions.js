@@ -1,0 +1,18 @@
+// 1. ACTION TYPE CONSTANTS: the names of the notes, written once
+export const ADD_COINS = "ADD_COINS";
+export const SPEND_COINS = "SPEND_COINS";
+export const   BREAK_BANK = "BREAK_BANK";
+
+
+// 2. ACTION CREATORS: little machines that write the notes for you
+export function addCoins(amount) {
+  return { type: ADD_COINS, amount: amount };
+}
+
+export function spendCoins(amount) {
+  return { type: SPEND_COINS, amount: amount };
+}
+
+export function breakBank() {
+    return { type: BREAK_BANK };
+  }
