@@ -1,21 +1,11 @@
-import { createStore } from "redux";
-import { ADD_COINS, SPEND_COINS, BREAK_BANK, ADD_TEN_COINS } from "./actions";
+import { createStore, combineReducers } from "redux";
+import bankReducer from "./reducers/bankReducer";
+import wishListReducer from "./reducers/wishListReducer";
 
-const startingState = { coins: 0 };
+// Glue the two rule books together into one big rule book
+const rootReducer = combineReducers({
+  bank: bankReducer,
+  wishList: wishListReducer,
+});
 
-function bankReducer(state = startingState, action) {
-  switch (action.type) {
-    case ADD_COINS:
-      return { coins: state.coins + action.amount };
-    case SPEND_COINS:
-      return { coins: state.coins - action.amount };
-      case BREAK_BANK:
-      return { coins: 0 };
-      case ADD_TEN_COINS:
-        return { coins: state.coins + 10 };
-    default:
-      return state;
-  }
-}
-
-export const store = createStore(bankReducer);
+export const store = createStore(rootReducer);
