@@ -13,7 +13,7 @@ function bankReducer(state = startingState, action) {
     case "SPEND_COINS":
       return { coins: state.coins - action.amount };
       case "BREAK_BANK":
-        return { coins: state.coins = 0};
+        return { coins: 0};
     default:
       return state;
   }
