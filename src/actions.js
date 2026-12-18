@@ -2,7 +2,7 @@
 export const ADD_COINS = "ADD_COINS";
 export const SPEND_COINS = "SPEND_COINS";
 export const BREAK_BANK = "BREAK_BANK";
-export const ADD_TEN_COINS = "ADD_TEN_COINSs";
+export const ADD_TEN_COINS = "ADD_TEN_COINS";
 
 
 // 2. ACTION CREATORS: little machines that write the notes for you
