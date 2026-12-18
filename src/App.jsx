@@ -1,29 +1,22 @@
 import { useSelector, useDispatch } from "react-redux";
-import { addCoins, spendCoins, breakBank, addTenCoins, addWish, clearWishList } from "./actions";
+import { addWish, clearWishList } from "./actions";
+import PiggyBank from "./components/PiggyBank";
 
 export default function App() {
-  // The coins now live inside the "bank" drawer
-  const coins = useSelector((state) => state.bank.coins);
-
-  // The wishes live inside the "wishList" drawer
+  // The wish list still uses hooks, so you can compare both ways
   const wishes = useSelector((state) => state.wishList.items);
-
   const dispatch = useDispatch();
 
   return (
     <div>
-      <h1>Piggy Bank: {coins} coins</h1>
-
-      <button onClick={() => dispatch(addCoins(1))}>Add 1</button>
-      <button onClick={() => dispatch(spendCoins(1))}>Spend 1</button>
-      <button onClick={() => dispatch(addTenCoins())}>Add 10</button>
-      <button onClick={() => dispatch(breakBank())}>Break bank</button>
+      {/* The piggy bank now uses connect */}
+      <PiggyBank />
 
       <h2>Wish List</h2>
 
       <button onClick={() => dispatch(addWish("Bike"))}>Wish for a bike</button>
       <button onClick={() => dispatch(addWish("Video game"))}>Wish for a video game</button>
-      <button onClick={() => dispatch(clearWishList())}>clear wish list</button>
+      <button onClick={() => dispatch(clearWishList())}>Clear wish list</button>
 
       <ul>
         {wishes.map((wish, index) => (
