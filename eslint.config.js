@@ -3,6 +3,14 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import { configs } from 'eslint-config-airbnb-extended/legacy';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
+// Airbnb already bans some code shapes with "no-restricted-syntax".
+// We copy its list here so we can add our own ban without losing theirs.
+const airbnbRestrictedSyntax = configs.react.recommended
+  .map((config) => (config.rules || {})['no-restricted-syntax'])
+  .filter(Boolean)
+  .pop()
+  .slice(1);
+
 export default defineConfig([
   // Folders the linter should skip
   globalIgnores(['dist']),
@@ -34,6 +42,22 @@ export default defineConfig([
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true, extraHOCs: ['connect'] },
+      ],
+    },
+  },
+
+  // Our own rule: no if statements. Use a ternary instead,
+  // like: return isEnough ? newState : state;
+  {
+    files: ['**/*.{js,jsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...airbnbRestrictedSyntax,
+        {
+          selector: 'IfStatement',
+          message: 'No if statements in this project. Use a ternary instead: condition ? valueIfTrue : valueIfFalse',
+        },
       ],
     },
   },
