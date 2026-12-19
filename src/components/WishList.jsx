@@ -1,5 +1,8 @@
 import { connect } from "react-redux";
-import { addWish, clearWishList } from "../actions";
+import {
+  addWish,
+  clearWishList
+} from "../actions";
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.

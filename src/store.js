@@ -1,4 +1,7 @@
-import { createStore, combineReducers } from "redux";
+import {
+  createStore,
+  combineReducers
+} from "redux";
 import bankReducer from "./reducers/bankReducer";
 import wishListReducer from "./reducers/wishListReducer";
 

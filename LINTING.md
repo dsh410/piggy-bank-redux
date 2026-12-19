@@ -45,7 +45,27 @@ npm run lint:fix
 2. Use triple equals instead of double equals. Double equals can give surprising answers.
 3. Use const when a value never changes, and never use var.
 4. A console dot log line is a warning, not an error. It will not block your commit.
-5. Connected components work with fast refresh. Fast refresh means the page updates without losing your data when you save.
+5. When an import names more than one thing, each name goes on its own line. Code is indented with two spaces. The fix command below can do both for you.
+6. Connected components work with fast refresh. Fast refresh means the page updates without losing your data when you save.
+
+## Example of the import rule
+
+This import names two things on one line, so the linter will complain.
+
+```
+import { addCoins, spendCoins } from "../actions";
+```
+
+This is the fixed version, with each name on its own line.
+
+```
+import {
+  addCoins,
+  spendCoins
+} from "../actions";
+```
+
+An import with only one name can stay on one line.
 
 ## Extra rules for reducers
 
