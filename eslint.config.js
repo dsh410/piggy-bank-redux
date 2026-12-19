@@ -2,7 +2,11 @@ import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import stylistic from '@stylistic/eslint-plugin'
+import {
+  defineConfig,
+  globalIgnores,
+} from 'eslint/config'
 
 export default defineConfig([
   // Folders the linter should skip
@@ -16,6 +20,9 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    plugins: {
+      '@stylistic': stylistic,
+    },
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
@@ -39,6 +46,27 @@ export default defineConfig([
 
       // Leftover console.log lines are a warning, not an error
       'no-console': ['warn', { allow: ['warn', 'error'] }],
+
+      // Imports with more than one name: put each name on its own line.
+      // "npm run lint:fix" can do this for you.
+      // This rule only checks imports. All other lists are left alone.
+      '@stylistic/list-style': [
+        'error',
+        {
+          overrides: {
+            '()': 'off',
+            '[]': 'off',
+            '{}': 'off',
+            '<>': 'off',
+            ImportDeclaration: {
+              singleLine: { maxItems: 1 },
+              multiLine: { minItems: 2 },
+            },
+          },
+        },
+      ],
+      // Indent with 2 spaces, so the fixed imports line up nicely
+      '@stylistic/indent': ['error', 2],
     },
   },
 
