@@ -74,6 +74,29 @@ function PiggyBank({ coins }) {
 }
 ```
 
+## Our own rule: no if statements
+
+This project does not allow if statements. Use a ternary instead. A ternary is a short way to pick one of two values. It reads like this: condition, question mark, value if true, colon, value if false.
+
+This reducer code uses an if statement, so the linter will complain.
+
+```
+if (state.coins >= action.amount) {
+  return { coins: state.coins - action.amount };
+}
+return state;
+```
+
+This is the fixed version, using a ternary.
+
+```
+return state.coins >= action.amount
+  ? { coins: state.coins - action.amount }
+  : state;
+```
+
+One thing to watch for. Airbnb does not allow a ternary inside another ternary. This is called a nested ternary. So when you need to pick from three or more choices, use a switch statement or an object lookup instead. A switch is what our reducers already use.
+
 ## Airbnb rules we turned off, and why
 
 1. React in JSX scope is off. Newer React does not need you to import React at the top of every file.
