@@ -2,8 +2,8 @@ import {
   ADD_COINS,
   SPEND_COINS,
   BREAK_BANK,
-  ADD_TEN_COINS
-} from "../actions";
+  ADD_TEN_COINS,
+} from '../actions';
 
 const startingState = { coins: 0 };
 

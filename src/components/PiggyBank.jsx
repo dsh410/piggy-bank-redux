@@ -1,22 +1,29 @@
-import { connect } from "react-redux";
+import { connect } from 'react-redux';
 import {
   addCoins,
   spendCoins,
   breakBank,
-  addTenCoins
-} from "../actions";
+  addTenCoins,
+} from '../actions';
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
-function PiggyBank(props) {
+// The { } in the line below pulls each prop out by name (called "destructuring").
+function PiggyBank({
+  coins,
+  onAdd,
+  onSpend,
+  onAddTen,
+  onBreak,
+}) {
   return (
     <div>
-      <h1>Piggy Bank: {props.coins} coins</h1>
+      <h1>{`Piggy Bank: ${coins} coins`}</h1>
 
-      <button onClick={() => props.onAdd(1)}>Add 1</button>
-      <button onClick={() => props.onSpend(1)}>Spend 1</button>
-      <button onClick={() => props.onAddTen()}>Add 10</button>
-      <button onClick={() => props.onBreak()}>Break bank</button>
+      <button type="button" onClick={() => onAdd(1)}>Add 1</button>
+      <button type="button" onClick={() => onSpend(1)}>Spend 1</button>
+      <button type="button" onClick={() => onAddTen()}>Add 10</button>
+      <button type="button" onClick={() => onBreak()}>Break bank</button>
     </div>
   );
 }

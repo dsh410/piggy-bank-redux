@@ -39,40 +39,50 @@ This command fixes the easy problems for you, like using const instead of let.
 npm run lint:fix
 ```
 
-## The rules we added
+## The rules we use
 
-1. No unused variables. This catches typos and leftover code.
-2. Use triple equals instead of double equals. Double equals can give surprising answers.
-3. Use const when a value never changes, and never use var.
-4. A console dot log line is a warning, not an error. It will not block your commit.
-5. When an import names more than one thing, each name goes on its own line. Code is indented with two spaces. The fix command below can do both for you.
-6. Connected components work with fast refresh. Fast refresh means the page updates without losing your data when you save.
+We use the Airbnb style guide. Airbnb is a company that shared its coding rules, and many teams copy them. The rules cover plain JavaScript, React, hooks, and accessibility. Accessibility means making the page work for everyone, including people who use screen readers.
 
-## Example of the import rule
+The official Airbnb package only works with old versions of ESLint. So we use a package called eslint config airbnb extended. It has the same Airbnb rules, made to work with ESLint version 9.
 
-This import names two things on one line, so the linter will complain.
+## A few Airbnb rules you will see a lot
+
+1. Use single quotes for strings, not double quotes.
+2. End every line with a semicolon.
+3. Put a comma after the last item in a list that spans many lines. This is called a trailing comma.
+4. Pull props out by name at the top of a component. This is called destructuring.
+5. Every button needs a type, like type equals button.
+6. A file with only one export should use export default.
+
+The fix command can handle the first three for you.
+
+## Example of destructuring props
+
+This component reads from props each time, so Airbnb will complain.
 
 ```
-import { addCoins, spendCoins } from "../actions";
+function PiggyBank(props) {
+  return <h1>{props.coins}</h1>;
+}
 ```
 
-This is the fixed version, with each name on its own line.
+This is the fixed version. The curly braces pull coins out of props by name.
 
 ```
-import {
-  addCoins,
-  spendCoins
-} from "../actions";
+function PiggyBank({ coins }) {
+  return <h1>{coins}</h1>;
+}
 ```
 
-An import with only one name can stay on one line.
+## Airbnb rules we turned off, and why
 
-## Extra rules for reducers
+1. React in JSX scope is off. Newer React does not need you to import React at the top of every file.
+2. Prop types is off. React 19 no longer checks prop types, so this rule does not help.
+3. Default parameter last is off, only in the reducers folder. Classic Redux reducers always put state first, like state equals starting state, then action.
 
-A reducer is the Redux rule book that decides the new state. Files in the source reducers folder get two extra rules.
+## One extra setting for our app
 
-1. Every switch needs a default case. The default case returns the old state, so unknown actions do not break anything.
-2. Never change state or action directly. Always return a new object. This is the number one Redux rule.
+Connected components work with fast refresh. Fast refresh means the page updates without losing your data when you save.
 
 ## Skipping the check in an emergency
 
