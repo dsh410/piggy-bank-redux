@@ -161,6 +161,49 @@
   }
 }
 
+/* Wish list rows: name on the left, remove button on the right */
+.wish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.wish-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px auto;
+  max-width: 360px;
+}
+
+.wish-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.wish-remove {
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--accent-bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.wish-remove:hover {
+  border-color: var(--accent-border);
+}
+
 .ticks {
   position: relative;
   width: 100%;

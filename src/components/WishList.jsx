@@ -2,30 +2,48 @@ import { connect } from 'react-redux';
 import {
   addWish,
   clearWishList,
+  removeWish,
 } from '../actions';
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
 // The { } in the line below pulls each prop out by name (called "destructuring").
-function WishList({ items, onAddWish, onClearWishList }) {
+function WishList({
+  items,
+  onAddWish,
+  onClearWishList,
+  onRemoveWish,
+}) {
   return (
     <div>
       <h1>Wish List</h1>
 
-      <button type="button" onClick={() => onAddWish('Bike')}>Wish for a bike</button>
-      <button type="button" onClick={() => onAddWish('Video game')}>
-        Wish for a video game
-      </button>
-      <button type="button" onClick={() => onClearWishList()}>Clear wish list</button>
+      <div className="wish-actions">
+        <button type="button" onClick={() => onAddWish('Bike')}>Wish for a bike</button>
+        <button type="button" onClick={() => onAddWish('Video game')}>
+          Wish for a video game
+        </button>
+        <button type="button" onClick={() => onClearWishList()}>Clear wish list</button>
+      </div>
 
       {/* A <ul> is an unordered list. Each wish becomes one <li> (list item). */}
-      <ul>
+      <ul className="wish-list">
         {items.map((item, index) => (
           // key helps React tell list items apart when the list changes.
           // Airbnb prefers a real id instead of the index. Our wishes have no id yet,
           // so we turn that rule off for this one line.
+          // The wish text and its remove button share one <li>, so they stay on the same row.
           // eslint-disable-next-line react/no-array-index-key
-          <li key={index}>{item}</li>
+          <li key={index} className="wish-item">
+            <span>{item}</span>
+            <button
+              type="button"
+              className="wish-remove"
+              onClick={() => onRemoveWish(index)}
+            >
+              remove wish
+            </button>
+          </li>
         ))}
       </ul>
     </div>
@@ -45,6 +63,7 @@ function mapDispatchToProps(dispatch) {
   return {
     onAddWish: (item) => dispatch(addWish(item)),
     onClearWishList: () => dispatch(clearWishList()),
+    onRemoveWish: (index) => dispatch(removeWish(index)),
   };
 }
 
