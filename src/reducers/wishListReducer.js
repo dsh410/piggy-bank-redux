@@ -2,7 +2,6 @@ import {
   ADD_WISH,
   CLEAR_WISH_LIST,
   REMOVE_WISH,
-
 } from '../actions';
 
 const startingState = { items: [] };
@@ -16,8 +15,8 @@ export default function wishListReducer(state = startingState, action) {
       // Empty list
       return { items: [] };
     case REMOVE_WISH:
-      // remove wish
-      return { items: [...state.items].toSpliced(action.index, 1) };
+      // make a new list without the item at this spot
+      return { items: state.items.toSpliced(action.index, 1) };
     default:
       return state;
   }
