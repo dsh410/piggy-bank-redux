@@ -12,7 +12,10 @@ export default function bankReducer(state = startingState, action) {
     case ADD_COINS:
       return { coins: state.coins + action.amount };
     case SPEND_COINS:
-      return { coins: state.coins - action.amount };
+      if (state.coins >= action.amount) {
+        return { coins: state.coins - action.amount };
+      }
+      return state;
     case BREAK_BANK:
       return { coins: 0 };
     case ADD_TEN_COINS:
