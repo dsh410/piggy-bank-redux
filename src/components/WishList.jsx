@@ -8,8 +8,19 @@ function WishList(props) {
     <div>
       <h1>Wish List</h1>
 
-      <button onClick={() => props.onAddWish()}>`${props.items}`</button>
-      <button onClick={() => props.onClearWishList()}>Spend 1</button>
+      <button onClick={() => props.onAddWish("Bike")}>Wish for a bike</button>
+      <button onClick={() => props.onAddWish("Video game")}>
+        Wish for a video game
+      </button>
+      <button onClick={() => props.onClearWishList()}>Clear wish list</button>
+
+      {/* A <ul> is an unordered list. Each wish becomes one <li> (list item). */}
+      <ul>
+        {props.items.map((item, index) => (
+          // key helps React tell list items apart when the list changes
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -17,15 +28,16 @@ function WishList(props) {
 // 2. READ: which data from the store becomes props
 function mapStateToProps(state) {
   return {
-    itmes: state.wishList.items,
+    // The name on the left is the prop. It must match props.items above.
+    items: state.wishList.items,
   };
 }
 
 // 3. WRITE: which functions (that send notes) become props
 function mapDispatchToProps(dispatch) {
   return {
-    onAddWish: (items) => dispatch(addWish(items)),
-    onClearWishList: () => dispatch(clearWishList(amount)),
+    onAddWish: (item) => dispatch(addWish(item)),
+    onClearWishList: () => dispatch(clearWishList()),
   };
 }
 
