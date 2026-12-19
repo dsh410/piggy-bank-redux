@@ -1,26 +1,30 @@
-import { connect } from "react-redux";
+import { connect } from 'react-redux';
 import {
   addWish,
-  clearWishList
-} from "../actions";
+  clearWishList,
+} from '../actions';
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
-function WishList(props) {
+// The { } in the line below pulls each prop out by name (called "destructuring").
+function WishList({ items, onAddWish, onClearWishList }) {
   return (
     <div>
       <h1>Wish List</h1>
 
-      <button onClick={() => props.onAddWish("Bike")}>Wish for a bike</button>
-      <button onClick={() => props.onAddWish("Video game")}>
+      <button type="button" onClick={() => onAddWish('Bike')}>Wish for a bike</button>
+      <button type="button" onClick={() => onAddWish('Video game')}>
         Wish for a video game
       </button>
-      <button onClick={() => props.onClearWishList()}>Clear wish list</button>
+      <button type="button" onClick={() => onClearWishList()}>Clear wish list</button>
 
       {/* A <ul> is an unordered list. Each wish becomes one <li> (list item). */}
       <ul>
-        {props.items.map((item, index) => (
-          // key helps React tell list items apart when the list changes
+        {items.map((item, index) => (
+          // key helps React tell list items apart when the list changes.
+          // Airbnb prefers a real id instead of the index. Our wishes have no id yet,
+          // so we turn that rule off for this one line.
+          // eslint-disable-next-line react/no-array-index-key
           <li key={index}>{item}</li>
         ))}
       </ul>

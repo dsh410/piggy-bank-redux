@@ -1,5 +1,5 @@
-import PiggyBank from "./components/PiggyBank";
-import WishList from "./components/WishList";
+import PiggyBank from './components/PiggyBank';
+import WishList from './components/WishList';
 
 export default function App() {
   return (

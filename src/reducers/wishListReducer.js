@@ -1,7 +1,7 @@
 import {
   ADD_WISH,
-  CLEAR_WISH_LIST
-} from "../actions";
+  CLEAR_WISH_LIST,
+} from '../actions';
 
 const startingState = { items: [] };
 
