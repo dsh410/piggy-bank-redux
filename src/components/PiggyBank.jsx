@@ -4,6 +4,7 @@ import {
   spendCoins,
   breakBank,
   addTenCoins,
+  addCoinSlowly,
 } from '../actions';
 
 // 1. A PLAIN component. It knows nothing about Redux.
@@ -15,6 +16,7 @@ function PiggyBank({
   onSpend,
   onAddTen,
   onBreak,
+  onAddSlowly,
 }) {
   return (
     <div>
@@ -24,6 +26,7 @@ function PiggyBank({
       <button type="button" onClick={() => onSpend(1)}>Spend 1</button>
       <button type="button" onClick={() => onAddTen()}>Add 10</button>
       <button type="button" onClick={() => onBreak()}>Break bank</button>
+      <button type="button" onClick={() => onAddSlowly()}>Add 1 slowly</button>
     </div>
   );
 }
@@ -42,6 +45,7 @@ function mapDispatchToProps(dispatch) {
     onSpend: (amount) => dispatch(spendCoins(amount)),
     onAddTen: () => dispatch(addTenCoins()),
     onBreak: () => dispatch(breakBank()),
+    onAddSlowly: () => dispatch(addCoinSlowly()),
   };
 }
 
