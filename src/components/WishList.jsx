@@ -3,6 +3,7 @@ import {
   addWish,
   clearWishList,
   removeWish,
+  buyWish,
 } from '../actions';
 
 // 1. A PLAIN component. It knows nothing about Redux.
@@ -13,6 +14,7 @@ function WishList({
   onAddWish,
   onClearWishList,
   onRemoveWish,
+  onBuyWish,
 }) {
   return (
     <div>
@@ -43,6 +45,13 @@ function WishList({
             >
               remove wish
             </button>
+            <button
+              type="button"
+              className="wish-remove"
+              onClick={() => onBuyWish(index)}
+            >
+              buy for 5 coins
+            </button>
           </li>
         ))}
       </ul>
@@ -64,6 +73,7 @@ function mapDispatchToProps(dispatch) {
     onAddWish: (item) => dispatch(addWish(item)),
     onClearWishList: () => dispatch(clearWishList()),
     onRemoveWish: (index) => dispatch(removeWish(index)),
+    onBuyWish: (index) => dispatch(buyWish(index)),
   };
 }
 

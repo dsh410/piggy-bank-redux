@@ -6,6 +6,7 @@ export const ADD_TEN_COINS = 'ADD_TEN_COINS';
 export const ADD_WISH = 'ADD_WISH';
 export const CLEAR_WISH_LIST = 'CLEAR_WISH_LIST';
 export const REMOVE_WISH = 'REMOVE_WISH';
+export const BUY_WISH = 'BUY_WISH';
 
 // 2. ACTION CREATORS: little machines that write the notes for you
 export function addCoins(amount) {
@@ -34,4 +35,8 @@ export function clearWishList() {
 
 export function removeWish(index) {
   return { type: REMOVE_WISH, index };
+}
+
+export function buyWish(index, amount) {
+  return { type: BUY_WISH, index, amount };
 }
