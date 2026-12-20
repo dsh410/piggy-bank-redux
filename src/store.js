@@ -1,7 +1,5 @@
-import {
-  createStore,
-  combineReducers,
-} from 'redux';
+import { applyMiddleware, createStore, combineReducers } from 'redux';
+import buyGuard from './buyGuard';
 import bankReducer from './reducers/bankReducer';
 import wishListReducer from './reducers/wishListReducer';
 
@@ -11,6 +9,6 @@ const rootReducer = combineReducers({
   wishList: wishListReducer,
 });
 
-const store = createStore(rootReducer);
+const store = createStore(rootReducer, applyMiddleware(buyGuard));
 
 export default store;

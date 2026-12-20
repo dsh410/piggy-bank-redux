@@ -73,7 +73,7 @@ function mapDispatchToProps(dispatch) {
     onAddWish: (item) => dispatch(addWish(item)),
     onClearWishList: () => dispatch(clearWishList()),
     onRemoveWish: (index) => dispatch(removeWish(index)),
-    onBuyWish: (index) => dispatch(buyWish(index)),
+    onBuyWish: (index) => dispatch(buyWish(index, 5)),
   };
 }
 
