@@ -6,9 +6,10 @@ import {
   BUY_WISH,
   SAVE_COINS_REQUEST,
   SAVE_COINS_SUCCESS,
+  SAVE_COINS_FAILURE,
 } from '../actions';
 
-const startingState = { coins: 0, isSaving: false };
+const startingState = { coins: 0, isSaving: false, error: '' };
 
 export default function bankReducer(state = startingState, action) {
   switch (action.type) {
@@ -28,9 +29,11 @@ export default function bankReducer(state = startingState, action) {
         ? { ...state, coins: state.coins - action.amount }
         : state;
     case SAVE_COINS_REQUEST:
-      return { ...state, isSaving: true };
+      return { ...state, isSaving: true, error: '' };
     case SAVE_COINS_SUCCESS:
       return { ...state, isSaving: false };
+    case SAVE_COINS_FAILURE:
+      return { ...state, isSaving: false, error: action.message };
     default:
       return state;
   }

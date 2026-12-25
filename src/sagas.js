@@ -1,10 +1,17 @@
-import { delay, put, takeEvery } from 'redux-saga/effects';
+import {
+  call,
+  delay,
+  put,
+  takeEvery,
+} from 'redux-saga/effects';
 import {
   ADD_COIN_SLOWLY,
   SAVE_COINS_REQUEST,
   addCoins,
+  saveCoinsFailure,
   saveCoinsSuccess,
 } from './actions';
+import saveCoinsToBank from './fakeBank';
 
 // WORKER: does the slow job
 function* addCoinSlowlySaga() {
@@ -12,10 +19,14 @@ function* addCoinSlowlySaga() {
   yield put(addCoins(1)); // then send the "add 1 coin" note
 }
 
-// WORKER: pretend to save to a slow bank
+// WORKER: try to save to the pretend bank
 function* saveCoinsSaga() {
-  yield delay(2000); // the pretend bank takes 2 seconds
-  yield put(saveCoinsSuccess()); // send the "done" note
+  try {
+    yield call(saveCoinsToBank); // ask the bank, and wait for its answer
+    yield put(saveCoinsSuccess()); // it worked: send the "done" note
+  } catch (error) {
+    yield put(saveCoinsFailure(error.message)); // it broke: send the "failed" note
+  }
 }
 
 // WATCHER: runs the right worker every time a note shows up

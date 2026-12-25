@@ -20,6 +20,7 @@ function PiggyBank({
   onAddSlowly,
   onSave,
   isSaving,
+  error,
 }) {
   return (
     <div>
@@ -32,6 +33,7 @@ function PiggyBank({
       <button type="button" onClick={() => onAddSlowly()}>Add 1 slowly</button>
       <button type="button" onClick={() => onSave()}>Save to bank</button>
       <p>{isSaving ? 'Saving...' : ''}</p>
+      <p>{error}</p>
     </div>
   );
 }
@@ -41,6 +43,7 @@ function mapStateToProps(state) {
   return {
     coins: state.bank.coins,
     isSaving: state.bank.isSaving,
+    error: state.bank.error,
   };
 }
 

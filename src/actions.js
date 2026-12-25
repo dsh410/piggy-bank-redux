@@ -10,6 +10,7 @@ export const BUY_WISH = 'BUY_WISH';
 export const ADD_COIN_SLOWLY = 'ADD_COIN_SLOWLY';
 export const SAVE_COINS_REQUEST = 'SAVE_COINS_REQUEST';
 export const SAVE_COINS_SUCCESS = 'SAVE_COINS_SUCCESS';
+export const SAVE_COINS_FAILURE = 'SAVE_COINS_FAILURE';
 
 // 2. ACTION CREATORS: little machines that write the notes for you
 export function addCoins(amount) {
@@ -54,4 +55,8 @@ export function saveCoinsRequest() {
 
 export function saveCoinsSuccess() {
   return { type: SAVE_COINS_SUCCESS };
+}
+
+export function saveCoinsFailure(message) {
+  return { type: SAVE_COINS_FAILURE, message };
 }
