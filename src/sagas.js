@@ -3,6 +3,7 @@ import {
   delay,
   put,
   takeEvery,
+  takeLatest,
 } from 'redux-saga/effects';
 import {
   ADD_COIN_SLOWLY,
@@ -32,5 +33,5 @@ function* saveCoinsSaga() {
 // WATCHER: runs the right worker every time a note shows up
 export default function* rootSaga() {
   yield takeEvery(ADD_COIN_SLOWLY, addCoinSlowlySaga);
-  yield takeEvery(SAVE_COINS_REQUEST, saveCoinsSaga);
+  yield takeLatest(SAVE_COINS_REQUEST, saveCoinsSaga);
 }
