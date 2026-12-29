@@ -1,4 +1,9 @@
-import { applyMiddleware, createStore, combineReducers } from 'redux';
+import {
+  applyMiddleware,
+  combineReducers,
+  compose,
+  createStore,
+} from 'redux';
 import createSagaMiddleware from 'redux-saga';
 import buyGuard from './buyGuard';
 import bankReducer from './reducers/bankReducer';
@@ -12,7 +17,16 @@ const rootReducer = combineReducers({
 });
 
 const sagaMiddleware = createSagaMiddleware();
-const store = createStore(rootReducer, applyMiddleware(buyGuard, sagaMiddleware));
+
+// Use the Redux DevTools helper when the browser extension is installed.
+// Otherwise use plain compose.
+const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+
+// Middleware and DevTools are both enhancers, so compose chains them together.
+const store = createStore(
+  rootReducer,
+  composeEnhancers(applyMiddleware(buyGuard, sagaMiddleware)),
+);
 sagaMiddleware.run(rootSaga);
 
 export default store;
