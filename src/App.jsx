@@ -4,6 +4,10 @@ import WishList from './components/WishList';
 export default function App() {
   return (
     <div>
+      {/* A plain link back to the portfolio site. It does not use Redux. */}
+      <a className="back-link" href="https://demetriselmer.com/projects/">
+        Back to portfolio
+      </a>
       {/* Both of these now use connect */}
       <PiggyBank />
       <WishList />

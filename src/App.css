@@ -225,3 +225,21 @@
     border-right-color: var(--border);
   }
 }
+
+/* Link at the top that goes back to the portfolio site */
+.back-link {
+  display: block;
+  width: fit-content;
+  margin: 16px 0 0 16px;
+  padding: 4px 0;
+  color: var(--text-h);
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
