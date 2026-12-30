@@ -7,6 +7,7 @@ import {
   addCoinSlowly,
   saveCoinsRequest,
 } from '../actions';
+import { selectCoins, selectIsSaving, selectError } from '../selectors';
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
@@ -41,9 +42,9 @@ function PiggyBank({
 // 2. READ: which data from the store becomes props
 function mapStateToProps(state) {
   return {
-    coins: state.bank.coins,
-    isSaving: state.bank.isSaving,
-    error: state.bank.error,
+    coins: selectCoins(state),
+    isSaving: selectIsSaving(state),
+    error: selectError(state),
   };
 }
 

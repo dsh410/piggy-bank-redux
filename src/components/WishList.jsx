@@ -5,6 +5,7 @@ import {
   removeWish,
   buyWish,
 } from '../actions';
+import { selectWishes } from '../selectors';
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
@@ -63,7 +64,7 @@ function WishList({
 function mapStateToProps(state) {
   return {
     // The name on the left is the prop. It must match props.items above.
-    items: state.wishList.items,
+    items: selectWishes(state),
   };
 }
 
