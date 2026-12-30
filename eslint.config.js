@@ -88,4 +88,12 @@ export default defineConfig([
       'import/no-unresolved': 'off',
     },
   },
+
+  // Test files: tell the lint robot that Jest gives us test and expect
+  {
+    files: ['**/*.test.{js,jsx}'],
+    languageOptions: {
+      globals: globals.jest,
+    },
+  },
 ]);
