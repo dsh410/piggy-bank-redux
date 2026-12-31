@@ -2,7 +2,9 @@
 
 Piggy Bank is a small React app for saving coins and spending them on a wish list. I built it to understand classic Redux and Redux Saga properly, one piece at a time.
 
-I built it through guided lessons, using AI as a coach.
+This is a learning project. I built it through step by step lessons, with help from AI.
+
+[Try the live app](https://piggy-bank-redux.netlify.app), or [see my portfolio](https://demetriselmer.com/projects/).
 
 ![The Piggy Bank app, showing 7 coins and a wish list with a bike and a video game.](docs/screenshot.png)
 
@@ -19,7 +21,7 @@ I built it through guided lessons, using AI as a coach.
 - React 19, with Vite to run and build the app.
 - Classic Redux and React Redux, without Redux Toolkit.
 - Redux Saga for work that takes time.
-- Jest for tests.
+- Jest and React Testing Library for tests.
 - ESLint with the Airbnb style guide, plus Husky and lint-staged to check code before each commit.
 
 ## What I learned
@@ -52,11 +54,21 @@ I also learned when to use two different helpers. The slow coin uses takeEvery, 
 
 See [the sagas](src/sagas.js).
 
-### Selectors and testing
+### Selectors
 
-Selectors are small functions that read one thing from the state. The rest of the app does not need to know how the state is arranged. I have started testing with Jest, beginning with two of the selectors.
+Selectors are small functions that read one thing from the state. The rest of the app does not need to know how the state is arranged.
 
-See [the selectors](src/selectors.js) and [their tests](src/selectors.test.js).
+See [the selectors](src/selectors.js).
+
+### Testing
+
+The project has 10 tests. They cover these parts of the app.
+
+1. The [selector tests](src/selectors.test.js) check that the right value is read from the state.
+2. The [action creator tests](src/actions.test.js) check that each action has the right type and details.
+3. The reducer tests, for [the bank](src/reducers/bankReducer.test.js) and [the wish list](src/reducers/wishListReducer.test.js), check the new state after an action. One checks that you cannot spend coins you do not have.
+4. The [saga tests](src/sagas.test.js) go through a saga one step at a time, without really waiting. One pretends the bank is closed and checks that the failure action is sent.
+5. The [component test](src/components/PiggyBank.test.jsx) shows the piggy bank with the real store, clicks a button, and checks that the coin count on the page goes up.
 
 ## How to run it
 
@@ -86,7 +98,3 @@ npm run lint
 ```
 
 If you have the Redux DevTools browser extension, you can use it to watch each action and how the state changes.
-
-## What is next
-
-I am adding more tests, starting with the reducers.
