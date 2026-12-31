@@ -1,11 +1,24 @@
 import { connect } from 'react-redux';
+import type { Dispatch } from 'redux';
 import {
   addWish,
   clearWishList,
   removeWish,
   buyWish,
 } from '../actions';
+import type { PiggyAction } from '../actions';
 import { selectWishes } from '../selectors';
+import type { RootState } from '../selectors';
+
+// The label for this component's props.
+// "=> void" means the function gives nothing back.
+type WishListProps = {
+  items: string[];
+  onAddWish: (item: string) => void;
+  onClearWishList: () => void;
+  onRemoveWish: (index: number) => void;
+  onBuyWish: (index: number) => void;
+};
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
@@ -16,7 +29,7 @@ function WishList({
   onClearWishList,
   onRemoveWish,
   onBuyWish,
-}) {
+}: WishListProps) {
   return (
     <div className="card">
       <h1>Wish List</h1>
@@ -63,7 +76,7 @@ function WishList({
 }
 
 // 2. READ: which data from the store becomes props
-function mapStateToProps(state) {
+function mapStateToProps(state: RootState) {
   return {
     // The name on the left is the prop. It must match props.items above.
     items: selectWishes(state),
@@ -71,12 +84,12 @@ function mapStateToProps(state) {
 }
 
 // 3. WRITE: which functions (that send notes) become props
-function mapDispatchToProps(dispatch) {
+function mapDispatchToProps(dispatch: Dispatch<PiggyAction>) {
   return {
-    onAddWish: (item) => dispatch(addWish(item)),
+    onAddWish: (item: string) => dispatch(addWish(item)),
     onClearWishList: () => dispatch(clearWishList()),
-    onRemoveWish: (index) => dispatch(removeWish(index)),
-    onBuyWish: (index) => dispatch(buyWish(index, 5)),
+    onRemoveWish: (index: number) => dispatch(removeWish(index)),
+    onBuyWish: (index: number) => dispatch(buyWish(index, 5)),
   };
 }
 

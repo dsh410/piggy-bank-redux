@@ -26,7 +26,7 @@ export function* saveCoinsSaga() {
     yield call(saveCoinsToBank); // ask the bank, and wait for its answer
     yield put(saveCoinsSuccess()); // it worked: send the "done" note
   } catch (error) {
-    yield put(saveCoinsFailure(error.message)); // it broke: send the "failed" note
+    yield put(saveCoinsFailure((error as Error).message)); // it broke: send the "failed" note
   }
 }
 

@@ -6,7 +6,7 @@ import App from './App';
 import './index.css';
 import './App.css';
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById('root') as HTMLElement).render(
   <Provider store={store}>
     <App />
   </Provider>,

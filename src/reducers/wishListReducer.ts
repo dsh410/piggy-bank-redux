@@ -4,10 +4,19 @@ import {
   REMOVE_WISH,
   BUY_WISH,
 } from '../actions';
+import type { PiggyAction } from '../actions';
 
-const startingState = { items: [] };
+// The label for the wish list's part of the store
+export type WishListState = {
+  items: string[];
+};
 
-export default function wishListReducer(state = startingState, action) {
+const startingState: WishListState = { items: [] };
+
+export default function wishListReducer(
+  state: WishListState = startingState,
+  action: PiggyAction,
+): WishListState {
   switch (action.type) {
     case ADD_WISH:
       // Make a NEW list: copy the old items, then add the new one at the end

@@ -1,11 +1,16 @@
 import { selectCoins, selectWishes } from './selectors';
+import type { RootState } from './selectors';
+
+// A pretend store with every box filled in
+const fakeState: RootState = {
+  bank: { coins: 7, isSaving: false, error: '' },
+  wishList: { items: ['Bike'] },
+};
 
 test('selectCoins reads the coins from the store', () => {
-  const fakeState = { bank: { coins: 7 } };
   expect(selectCoins(fakeState)).toBe(7);
 });
 
 test('selectWishes reads the items from the store', () => {
-  const fakeState = { wishList: { items: ['Bike'] } };
   expect(selectWishes(fakeState)).toEqual(['Bike']);
 });

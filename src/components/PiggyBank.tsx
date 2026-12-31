@@ -1,4 +1,5 @@
 import { connect } from 'react-redux';
+import type { Dispatch } from 'redux';
 import {
   addCoins,
   spendCoins,
@@ -7,7 +8,23 @@ import {
   addCoinSlowly,
   saveCoinsRequest,
 } from '../actions';
+import type { PiggyAction } from '../actions';
 import { selectCoins, selectIsSaving, selectError } from '../selectors';
+import type { RootState } from '../selectors';
+
+// The label for this component's props.
+// "() => void" means a function that gives nothing back.
+type PiggyBankProps = {
+  coins: number;
+  onAdd: (amount: number) => void;
+  onSpend: (amount: number) => void;
+  onAddTen: () => void;
+  onBreak: () => void;
+  onAddSlowly: () => void;
+  onSave: () => void;
+  isSaving: boolean;
+  error: string;
+};
 
 // 1. A PLAIN component. It knows nothing about Redux.
 // It just uses props, like any normal React component.
@@ -22,7 +39,7 @@ function PiggyBank({
   onSave,
   isSaving,
   error,
-}) {
+}: PiggyBankProps) {
   return (
     <div className="card">
       <h1>{`Piggy Bank: ${coins} coins`}</h1>
@@ -46,7 +63,7 @@ function PiggyBank({
 }
 
 // 2. READ: which data from the store becomes props
-function mapStateToProps(state) {
+function mapStateToProps(state: RootState) {
   return {
     coins: selectCoins(state),
     isSaving: selectIsSaving(state),
@@ -55,10 +72,10 @@ function mapStateToProps(state) {
 }
 
 // 3. WRITE: which functions (that send notes) become props
-function mapDispatchToProps(dispatch) {
+function mapDispatchToProps(dispatch: Dispatch<PiggyAction>) {
   return {
-    onAdd: (amount) => dispatch(addCoins(amount)),
-    onSpend: (amount) => dispatch(spendCoins(amount)),
+    onAdd: (amount: number) => dispatch(addCoins(amount)),
+    onSpend: (amount: number) => dispatch(spendCoins(amount)),
     onAddTen: () => dispatch(addTenCoins()),
     onBreak: () => dispatch(breakBank()),
     onAddSlowly: () => dispatch(addCoinSlowly()),

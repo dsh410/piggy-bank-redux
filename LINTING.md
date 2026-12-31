@@ -21,7 +21,7 @@ That is it. The hook is now on.
 ## What happens when you commit
 
 1. You run git commit like normal.
-2. The linter checks only the JavaScript files you staged.
+2. The linter checks only the JavaScript and TypeScript files you staged.
 3. If there is an error, the commit stops and you see what to fix.
 4. Fix the problem, run git add again, and commit again.
 
@@ -33,6 +33,12 @@ This command checks every file in the project.
 npm run lint
 ```
 
+This command checks the TypeScript labels. The commit hook does not run it, so run it yourself before you push. No output from the checker means everything is fine.
+
+```
+npm run typecheck
+```
+
 This command fixes the easy problems for you, like using const instead of let.
 
 ```
@@ -41,7 +47,7 @@ npm run lint:fix
 
 ## The rules we use
 
-We use the Airbnb style guide. Airbnb is a company that shared its coding rules, and many teams copy them. The rules cover plain JavaScript, React, hooks, and accessibility. Accessibility means making the page work for everyone, including people who use screen readers.
+We use the Airbnb style guide. Airbnb is a company that shared its coding rules, and many teams copy them. The rules cover plain JavaScript, TypeScript, React, hooks, and accessibility. Accessibility means making the page work for everyone, including people who use screen readers.
 
 The official Airbnb package only works with old versions of ESLint. So we use a package called eslint config airbnb extended. It has the same Airbnb rules, made to work with ESLint version 9.
 
@@ -61,7 +67,7 @@ The fix command can handle the first three for you.
 This component reads from props each time, so Airbnb will complain.
 
 ```
-function PiggyBank(props) {
+function PiggyBank(props: PiggyBankProps) {
   return <h1>{props.coins}</h1>;
 }
 ```
@@ -69,7 +75,7 @@ function PiggyBank(props) {
 This is the fixed version. The curly braces pull coins out of props by name.
 
 ```
-function PiggyBank({ coins }) {
+function PiggyBank({ coins }: PiggyBankProps) {
   return <h1>{coins}</h1>;
 }
 ```
@@ -100,7 +106,7 @@ One thing to watch for. Airbnb does not allow a ternary inside another ternary. 
 ## Airbnb rules we turned off, and why
 
 1. React in JSX scope is off. Newer React does not need you to import React at the top of every file.
-2. Prop types is off. React 19 no longer checks prop types, so this rule does not help.
+2. Prop types is off. React 19 no longer checks prop types, so this rule does not help. TypeScript checks our props instead.
 3. Default parameter last is off, only in the reducers folder. Classic Redux reducers always put state first, like state equals starting state, then action.
 
 ## One extra setting for our app
