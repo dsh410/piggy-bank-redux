@@ -24,17 +24,23 @@ function PiggyBank({
   error,
 }) {
   return (
-    <div>
+    <div className="card">
       <h1>{`Piggy Bank: ${coins} coins`}</h1>
 
-      <button type="button" onClick={() => onAdd(1)}>Add 1</button>
-      <button type="button" onClick={() => onSpend(1)}>Spend 1</button>
-      <button type="button" onClick={() => onAddTen()}>Add 10</button>
-      <button type="button" onClick={() => onBreak()}>Break bank</button>
-      <button type="button" onClick={() => onAddSlowly()}>Add 1 slowly</button>
-      <button type="button" onClick={() => onSave()}>Save to bank</button>
-      <p>{isSaving ? 'Saving...' : ''}</p>
-      <p>{error}</p>
+      <div className="button-grid">
+        <button type="button" className="button-main" onClick={() => onAdd(1)}>Add 1</button>
+        <button type="button" onClick={() => onSpend(1)}>Spend 1</button>
+        <button type="button" onClick={() => onAddTen()}>Add 10</button>
+        <button type="button" onClick={() => onBreak()}>Break bank</button>
+        <button type="button" onClick={() => onAddSlowly()}>Add 1 slowly</button>
+        <button type="button" onClick={() => onSave()}>Save to bank</button>
+      </div>
+
+      {/* The role tells screen readers to read these messages out loud when they change */}
+      <div className="messages">
+        <p role="status">{isSaving ? 'Saving...' : ''}</p>
+        <p className="message-error" role="alert">{error}</p>
+      </div>
     </div>
   );
 }

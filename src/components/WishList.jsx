@@ -18,10 +18,10 @@ function WishList({
   onBuyWish,
 }) {
   return (
-    <div>
+    <div className="card">
       <h1>Wish List</h1>
 
-      <div className="wish-actions">
+      <div className="button-grid">
         <button type="button" onClick={() => onAddWish('Bike')}>Wish for a bike</button>
         <button type="button" onClick={() => onAddWish('Video game')}>
           Wish for a video game
@@ -38,17 +38,15 @@ function WishList({
           // The wish text and its remove button share one <li>, so they stay on the same row.
           // eslint-disable-next-line react/no-array-index-key
           <li key={index} className="wish-item">
-            <span>{item}</span>
+            <span className="wish-name">{item}</span>
             <button
               type="button"
-              className="wish-remove"
               onClick={() => onRemoveWish(index)}
             >
               remove wish
             </button>
             <button
               type="button"
-              className="wish-remove"
               onClick={() => onBuyWish(index)}
             >
               buy for 5 coins
@@ -56,6 +54,10 @@ function WishList({
           </li>
         ))}
       </ul>
+
+      {items.length === 0
+        ? <p className="wish-empty">No wishes yet. Pick one above to start your list.</p>
+        : null}
     </div>
   );
 }
