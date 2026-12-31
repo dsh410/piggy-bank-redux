@@ -12,12 +12,14 @@ export const SAVE_COINS_REQUEST = 'SAVE_COINS_REQUEST';
 export const SAVE_COINS_SUCCESS = 'SAVE_COINS_SUCCESS';
 export const SAVE_COINS_FAILURE = 'SAVE_COINS_FAILURE';
 
+
+
 // 2. ACTION CREATORS: little machines that write the notes for you
-export function addCoins(amount) {
+export function addCoins(amount:number) {
   return { type: ADD_COINS, amount };
 }
 
-export function spendCoins(amount) {
+export function spendCoins( amount:number ) {
   return { type: SPEND_COINS, amount };
 }
 
@@ -29,7 +31,7 @@ export function addTenCoins() {
   return { type: ADD_TEN_COINS };
 }
 
-export function addWish(item) {
+export function addWish(item:string) {
   return { type: ADD_WISH, item };
 }
 
@@ -37,11 +39,11 @@ export function clearWishList() {
   return { type: CLEAR_WISH_LIST };
 }
 
-export function removeWish(index) {
+export function removeWish(index:number) {
   return { type: REMOVE_WISH, index };
 }
 
-export function buyWish(index, amount) {
+export function buyWish(index: number, amount:number) {
   return { type: BUY_WISH, index, amount };
 }
 
@@ -57,6 +59,6 @@ export function saveCoinsSuccess() {
   return { type: SAVE_COINS_SUCCESS };
 }
 
-export function saveCoinsFailure(message) {
+export function saveCoinsFailure(message:string) {
   return { type: SAVE_COINS_FAILURE, message };
 }

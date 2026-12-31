@@ -13,7 +13,7 @@ const airbnbRestrictedSyntax = configs.react.recommended
 
 export default defineConfig([
   // Folders the linter should skip
-  globalIgnores(['dist']),
+  globalIgnores(['dist', '**/*.ts', '**/*.tsx']),
 
   // The Airbnb style guide rules: JavaScript, React, accessibility, and hooks
   ...configs.react.recommended,
@@ -97,6 +97,20 @@ export default defineConfig([
     },
     rules: {
       'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
+    },
+  },
+  // Let JavaScript files import TypeScript files, like './actions' (actions.ts)
+  {
+    files: ['**/*.{js,jsx}'],
+    settings: {
+      'import/resolver': {
+        node: { extensions: ['.js', '.jsx', '.ts', '.tsx'] },
+      },
+    },
+    rules: {
+      'import/extensions': ['error', 'ignorePackages', {
+        js: 'never', jsx: 'never', ts: 'never', tsx: 'never',
+      }],
     },
   },
 ]);
