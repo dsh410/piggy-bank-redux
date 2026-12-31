@@ -15,13 +15,13 @@ import {
 import saveCoinsToBank from './fakeBank';
 
 // WORKER: does the slow job
-function* addCoinSlowlySaga() {
+export function* addCoinSlowlySaga() {
   yield delay(1000); // wait 1 second
   yield put(addCoins(1)); // then send the "add 1 coin" note
 }
 
 // WORKER: try to save to the pretend bank
-function* saveCoinsSaga() {
+export function* saveCoinsSaga() {
   try {
     yield call(saveCoinsToBank); // ask the bank, and wait for its answer
     yield put(saveCoinsSuccess()); // it worked: send the "done" note
