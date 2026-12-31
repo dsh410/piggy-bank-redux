@@ -95,5 +95,8 @@ export default defineConfig([
     languageOptions: {
       globals: globals.jest,
     },
+    rules: {
+      'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
+    },
   },
 ]);
