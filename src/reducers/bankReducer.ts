@@ -8,25 +8,19 @@ import {
   SAVE_COINS_SUCCESS,
   SAVE_COINS_FAILURE,
 } from '../actions';
+import type { PiggyAction } from '../actions';
 
 export type BankState = {
   coins: number;
-  isSaving:boolean;
-  error:string;
+  isSaving: boolean;
+  error: string;
+};
 
-}
-
-type BankAction = {
-  type:string;
-  amount:number;
-  message:string;
-}
-const startingState = { coins: 0, isSaving: false, error: '' };
-
+const startingState: BankState = { coins: 0, isSaving: false, error: '' };
 
 export default function bankReducer(
   state: BankState = startingState,
-  action: BankAction,
+  action: PiggyAction,
 ): BankState {
   switch (action.type) {
     case ADD_COINS:

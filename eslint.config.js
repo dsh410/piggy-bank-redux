@@ -13,14 +13,17 @@ const airbnbRestrictedSyntax = configs.react.recommended
 
 export default defineConfig([
   // Folders the linter should skip
-  globalIgnores(['dist', '**/*.ts', '**/*.tsx']),
+  globalIgnores(['dist']),
 
   // The Airbnb style guide rules: JavaScript, React, accessibility, and hooks
   ...configs.react.recommended,
   ...configs.react.hooks,
 
+  // The Airbnb rules for TypeScript files
+  ...configs.react.typescript,
+
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     languageOptions: {
       globals: globals.browser,
     },
@@ -28,7 +31,7 @@ export default defineConfig([
 
   // Settings that only make sense for our Vite app
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
       'react-refresh': reactRefresh,
     },
@@ -49,7 +52,7 @@ export default defineConfig([
   // Our own rule: no if statements. Use a ternary instead,
   // like: return isEnough ? newState : state;
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     rules: {
       'no-restricted-syntax': [
         'error',
@@ -64,7 +67,7 @@ export default defineConfig([
 
   // React 19 no longer checks propTypes, so this Airbnb rule does not help us
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     rules: {
       'react/prop-types': 'off',
     },
@@ -73,9 +76,9 @@ export default defineConfig([
   // Classic Redux reducers always look like (state = startingState, action).
   // Airbnb wants default values last, but Redux needs state first.
   {
-    files: ['src/reducers/**/*.js'],
+    files: ['src/reducers/**/*.ts'],
     rules: {
-      'default-param-last': 'off',
+      '@typescript-eslint/default-param-last': 'off',
     },
   },
 
@@ -91,7 +94,7 @@ export default defineConfig([
 
   // Test files: tell the lint robot that Jest gives us test and expect
   {
-    files: ['**/*.test.{js,jsx}'],
+    files: ['**/*.test.{ts,tsx}'],
     languageOptions: {
       globals: globals.jest,
     },
@@ -99,9 +102,9 @@ export default defineConfig([
       'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
     },
   },
-  // Let JavaScript files import TypeScript files, like './actions' (actions.ts)
+  // Let files import each other without the ending, like './actions' (actions.ts)
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,ts,tsx}'],
     settings: {
       'import/resolver': {
         node: { extensions: ['.js', '.jsx', '.ts', '.tsx'] },
